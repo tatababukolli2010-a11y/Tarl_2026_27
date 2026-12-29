@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaRL రీడింగ్ యాప్ 2026-27</title>
+<meta name="claude:search" content="A Telugu, maths and English reading-aloud app for primary school children, built from the AP TaRL 2026-27 testing tool samples. Children pick a subject, a sample and a level on a staircase, then tap letters, words, sentences and sums to hear them read with highlighting. Bright, large-lettered classroom look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--c:#b4231a;--d:#7d120c;--s:#ffe3c2;--ink:#1d1a16;--y:#ffd02e}
+[data-s=m]{--c:#0d6b4c;--d:#064531;--s:#d3f0d9}
+[data-s=e]{--c:#1c4fb0;--d:#0f3277;--s:#d8e6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 18px/1.6 "Baloo Tammudu 2","Noto Sans Telugu","Nirmala UI",Gautami,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation;padding:0}
+button:focus-visible,summary:focus-visible,.w:focus-visible{outline:3px solid #111;outline-offset:2px}
+.in{max-width:860px;margin:auto;padding-inline:16px}
+h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-s="t">
+<style>
+header{background:var(--c);color:#fff;padding:18px 0 0;transition:background .25s}
+.top{display:flex;align-items:center;gap:16px}
+.top img{width:104px;height:104px;border-radius:50%;border:4px solid var(--y);flex:none;object-fit:cover}
+h1{font-size:clamp(27px,7.5vw,44px);line-height:1.15;font-weight:800}
+.top p{line-height:1.35;margin-top:4px}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
+.subs button{padding:8px 4px 4px;border-radius:14px 14px 0 0;background:var(--d);color:#fff;font-weight:700;font-size:19px}
+.subs [aria-pressed=true]{background:var(--s);color:var(--d)}
+.nav{background:var(--s);padding:14px 0 0;transition:background .25s}
+.sam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sam button{border-radius:22px;background:#fff;color:var(--d);font-weight:700;padding-top:3px;font-size:clamp(13px,3.9vw,18px);white-space:nowrap}
+.sam [aria-pressed=true]{background:var(--d);color:#fff}
+.st{display:flex;align-items:flex-end;gap:4px;margin-top:14px}
+.st button{flex:1;background:var(--c);color:#fff;border-radius:10px 10px 0 0;line-height:1.2;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:clamp(12.5px,3.4vw,18px);font-weight:700}
+.st b{font-size:26px;line-height:1.1}
+.st [aria-pressed=true]{background:var(--y);color:#1d1a16}
+</style>
+<header><div class="in"><div class="top"><img src="data:image/jpeg;base64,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" alt="ఉపాధ్యాయుడు కొల్లి తాతబాబు"><div><h1>TaRL రీడింగ్ యాప్</h1><p>తెలుగు, గణితం, English<br>2026-27</p></div></div>
+<div class="subs" id="subs"></div></div></header>
+<div class="nav"><div class="in"><div class="sam" id="sam"></div><div class="st" id="st"></div></div></div>
+<style>
+main{padding:18px 0 32px;min-height:50vh}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar h2{flex:1 1 100%;font-size:27px;line-height:1.25;color:var(--d)}
+.go{background:var(--c);color:#fff;font-weight:700;border-radius:24px;padding:4px 20px 0}
+.go.on{background:#1d1a16}
+.lt{background:var(--s);color:var(--d);font-weight:700;border-radius:24px;padding:4px 16px 0}
+#warn{background:var(--y);padding:10px 0}#warn:empty{display:none}
+.g{display:grid;gap:10px}
+.L{grid-template-columns:repeat(5,minmax(0,1fr))}
+.W{grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}
+.t{background:var(--s);border-radius:18px;font-weight:700;padding:12px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.L .t{font-size:clamp(34px,10.5vw,64px);min-height:clamp(92px,24vw,140px);padding-inline:0}
+.W .t{font-size:33px;min-height:132px}
+.t i{font-style:normal;font-size:46px;line-height:1.2;height:58px;display:grid;place-items:center}
+.t i svg{width:54px;height:54px}
+.t small{font-size:17px;font-weight:500}
+.t.hi{background:var(--y)}
+.p{display:flex;gap:10px;padding:8px 0;border-bottom:2px solid var(--s)}
+.p>button{flex:none;width:44px;height:44px;border-radius:50%;background:var(--s);color:var(--c);display:grid;place-items:center}
+.p>div{flex:1}
+.x{font-size:25px;font-weight:500;line-height:1.65}
+.w{border-radius:7px;padding:3px 3px 0;cursor:pointer}
+.w.hi{background:var(--y)}
+.te{font-size:18px;color:#5b524a;line-height:1.45}
+.a{margin-top:6px;background:var(--s);border-radius:12px;padding:8px 14px 4px;font-size:21px}
+details{margin-top:22px;border-radius:14px;background:#f3f1ed;padding:8px 16px 4px}
+summary{cursor:pointer;font-weight:700;min-height:36px}
+details p{padding-bottom:10px}
+.M{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+.q{background:var(--s);border-radius:18px;padding:16px}
+.sum{font:700 40px/1.15 "Baloo Tammudu 2",Arial,sans-serif;display:grid;width:max-content;margin:0 auto 10px;text-align:center;font-variant-numeric:tabular-nums}
+.sum span{width:1em;height:1.15em}
+.sum .k{font-size:.55em;width:auto;height:1.3em;color:#c21f12}
+.sum .u{border-bottom:3px solid var(--ink)}.sum .o{border-top:3px solid var(--ink)}
+.sum .v{color:#c21f12}
+.sum .b{border-right:3px solid var(--ink);border-radius:0 0 14px 0}
+ol{margin:12px 0 0;padding-left:26px}li{margin-bottom:4px}
+.r{font-weight:700;font-size:22px;margin-top:6px}
+.bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.q .lt{background:#fff}
+</style>
+<div id="warn" role="status"></div>
+<main class="in" id="main"></main>
+<style>
+footer{background:var(--d);color:#fff;text-align:center;padding:22px 0 20px;font-weight:700;font-size:19px;line-height:1.5}
+#ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:9}#ov[hidden]{display:none}
+.card{background:#fff;border-radius:24px;padding:18px;width:min(440px,100%);text-align:center}
+.pic{font-size:92px;line-height:1.25;min-height:116px;display:grid;place-items:center}.pic svg{width:112px;height:112px}.pic:empty{display:none}
+.big{font-size:56px;font-weight:800;line-height:1.3;color:var(--d)}
+.sp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:66px;margin:6px 0}
+.sp span{background:var(--y);border-radius:10px;padding:6px 12px 0;font-size:34px;font-weight:700;line-height:1.4}
+.mn{font-size:24px;min-height:38px}
+.card .bt{margin-top:12px}
+</style>
+<footer><div class="in">ఈ యాప్ ఉపాధ్యాయుడు కొల్లి తాతబాబు చే డిజైన్ చేయబడింది</div></footer>
+<div id="ov" hidden><div class="card" role="dialog" aria-modal="true" aria-label="పదం"><div class="pic" id="pic"></div><div class="big" id="big"></div><div class="sp" id="sp"></div><div class="mn" id="mn"></div><div class="bt"><button class="lt" id="pv">వెనుకటి</button><button class="go" id="ag">మళ్ళీ విను</button><button class="lt" id="nx">తరువాతి</button><button class="lt" id="cl">మూసివేయి</button></div></div></div>
+<script>
+{
+// ---------- పాఠ్యం (PDF నుండి) ----------
+const guava='<svg viewBox="0 0 60 60"><path d="M30 12c12-2 22 9 21 23-1 12-10 20-21 20S10 47 9 35C8 21 18 10 30 12z" fill="#8cc63f"/><path d="M30 13c0-5 2-8 5-10" stroke="#6b4423" stroke-width="3" fill="none"/><path d="M33 9c5-7 13-7 18-4-4 6-11 8-18 4z" fill="#2f8f3a"/><path d="M26 53l4-4 4 4z" fill="#6b4423"/><path d="M17 28c1-5 4-8 8-9" stroke="#d5efae" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const veena='<svg viewBox="0 0 60 60"><path d="M12 46L52 10" stroke="#8a4b1c" stroke-width="6" stroke-linecap="round"/><circle cx="15" cy="43" r="12" fill="#c9772f"/><circle cx="15" cy="43" r="4" fill="#5a2c0d"/><circle cx="45" cy="25" r="7" fill="#e0a04e"/><path d="M12 43L51 8M15 46L54 11" stroke="#fff3cf" stroke-width="1"/><path d="M48 7l-4-4M53 13l5 3" stroke="#5a2c0d" stroke-width="3" stroke-linecap="round"/></svg>';
+const fan='<svg viewBox="0 0 60 60"><path d="M30 2v22" stroke="#555" stroke-width="4"/><g fill="#3b7dd8"><path d="M30 26L4 34c-3 5 1 9 5 8l21-10z"/><path d="M30 26l26 8c3 5-1 9-5 8L30 32z"/><path d="M27 30l-5 24c3 5 13 5 16 0l-5-24z"/></g><circle cx="30" cy="29" r="7" fill="#1d3f75"/></svg>';
+const T=[
+{l:'అ ఫ క బ ట ఛ ఐ ల త ఏ',w:[['ఆట','⚽'],['బాల','👧'],['వాన','🌧️'],['ఒడి','🤱'],['నేల',''],['మన',''],['ఈగ','🪰'],['కూర','🍛'],['ఏరు','🏞️'],['పాప','👶']],
+p:['రాము వద్ద ఒక మేక ఉండేది.','మేక చాలా చిన్నది.','దాని పేరు రాకెట్.','రాకెట్ వేగంగా పరుగు పెడుతుంది.'],
+s:['సీత రామాపురం అనే ఊరిలో నివసించేది.','ఊరిలోని అందరి వద్ద ఆవులు, మేకలు, గేదెలు మొదలగు జంతువులు ఉండేవి.','గత కొంతకాలంగా ఊరిలోని జంతువులు అనారోగ్యానికి గురికావడం జరుగుతుంది.','దీని వెనుక గల కారణాలు ఊరిలోని జనాలకి తెలియలేదు.','ఊరిలో ఒక చెరువు ఉండేది.','రోజూ జంతువులు ఆ చెరువులోని నీటిని తాగేవి.','ఆ చెరువు చుట్టూ చెత్తాచెదారం పేరుకుపోయింది.','మురికి నీటి వలన జంతువులు అనారోగ్యానికి గురి కావడం జరుగుతుందని సీత వివరించింది.','అందరూ కలిసి చెరువును శుభ్రం చేశారు.'],
+q:[['సీత ఏ ఊరిలో నివసించేది?','సీత రామాపురం అనే ఊరిలో నివసించేది.'],['చెత్త ఎక్కడ పేరుకుపోయింది?','చెత్త చెరువు చుట్టూ పేరుకుపోయింది.']]},
+{l:'ఆ ఓ చ ఖ ఊ భ త హ ద మ',w:[['పాము','🐍'],['బాల','👧'],['ఆరు','6️⃣'],['పది','🔟'],['మేడ','🏢'],['లయ','🎵'],['తోక',''],['పని','👷'],['పూజ','🪔'],['వాన','🌧️']],
+p:['ఆకాశంలో మేఘాలు ఉన్నాయి.','వాటి వలన బలమైన గాలి వీచింది.','మెరుపులు కూడా మెరిశాయి.','జోరున వాన కూడా కురిసింది.'],
+s:['రవి ఊరి దగ్గర ఒక అందమైన నది పారుతుంది.','ఆ ఊరిలో జనాలు నది పరిసరాలలో వారి పశువులను మేపుతారు.','ఒక రోజు ఊరికి చెందిన కొందరు నది పరిసరాలను చూడటానికి రావడం జరిగింది.','అక్కడ వారు తమ చెత్తను విసిరి వెళ్ళిపోయారు.','ఇది చూసిన రవికి బాధ కలిగింది.','అతనికి ఒక ఆలోచన వచ్చింది.','అతను నది పరిసరాలలో అనేక చెత్తబుట్టలను ఉంచాడు.','ఇప్పుడు జనాలు నదిని చూడటానికి వస్తారు, కానీ వారు చెత్తను వేయరు.'],
+q:[['రవి వాళ్ళ ఊరి దగ్గర ఏం ఉంది?','రవి వాళ్ళ ఊరి దగ్గర ఒక అందమైన నది ఉంది.'],['రవి ఏం తయారుచేశాడు?','రవి చెత్తబుట్టలను తయారుచేసి నది పరిసరాలలో ఉంచాడు.']]},
+{l:'వ గ ఇ న య ధ ఎ ఓ ఝ స',w:[['పాట','🎤'],['జామ',guava],['అది','👉'],['చలి','🥶'],['గల',''],['ఏరు','🏞️'],['ఒక','1️⃣'],['ఊరు','🏘️'],['బడి','🏫'],['వేప','🌿']],
+p:['అది వేసవి కాలం.','వేడికి అందరూ అలిసిపోయారు.','అమ్మ అందరికీ మామిడిరసం చేసింది.','అందరూ మామిడిరసం తాగారు.'],
+s:['మోహన్ వాళ్ల ఊరు పోవడానికి మట్టిరోడ్డు ఉండేది.','వానాకాలంలో రోడ్ నీటితో నిండిపోతుంది.','ఆ ఊరిలోని జనాలు రావడానికి పోవడానికి ఇబ్బందిపడేవారు.','మోహన్ చాలాసార్లు రోడ్ పైన ఇసుక పోశాడు.','కానీ ఇసుక వేసిన ప్రతిసారీ నీటిలో కొట్టుకుపోతుంది.','ఈసారి రోడ్ బాగుచేయడానికి ఇసుక, కలప, రాళ్లను మరియు కంకరను ఉపయోగించారు.','నీరు పోవడానికి కాలువను కూడా తయారు చేశారు.','ఇలా చేయడం వలన వానాకాలంలో రోడ్ పైన నీరు చేరడం లేదు.'],
+q:[['మోహన్ వాళ్ల ఊరు పోవడానికి రోడ్ ఎలా ఉంది?','మోహన్ వాళ్ల ఊరు పోవడానికి మట్టిరోడ్డు ఉంది.'],['మోహన్ రోడ్ పై ఏం పోశాడు?','మోహన్ రోడ్ పై ఇసుక పోశాడు.']]},
+{l:'ఉ ఈ ప వ జ ఘ ఔ ట ర డ',w:[['మాట','🗣️'],['అలా',''],['ఇది','👇'],['బడి','🏫'],['మేక','🐐'],['తడ',''],['వీణ',veena],['ఎలా','❓'],['పొగ','💨'],['జామ',guava]],
+p:['చెట్టు కింద పండు పడింది.','మీనా ఆ పండును తీసింది.','ఆ పండును రవికి ఇచ్చింది.','ఇద్దరూ కలిసి ఆ పండును తిన్నారు.'],
+s:['అది వేసవి కాలం దేవి తన గదిలో చదువుకుంటుంది.','ఆమె కిటికీ దగ్గర అనారోగ్యంతో ఉన్న పిచ్చుకను చూసింది.','పిచ్చుక నీటి కోసం కుండ వైపు చూడటం చూసింది.','పిచ్చుకకి దాహంగా ఉందని దేవి అనుకుంది.','ఆమె పిచ్చుక కోసం ఒక గిన్నెలో నీరు పోసి ఉంచింది.','ఆ రోజు నుండి రోజూ దేవి కిటికీ దగ్గర ఒక గిన్నెలో నీటిని ఉంచడం మొదలుపెట్టింది.','ఇప్పుడు రోజూ కిటికీ దగ్గరకి చాలా పిచ్చుకలు రావడం జరుగుతుంది.'],
+q:[['దేవి తన గదిలో ఏం చేస్తుంది?','దేవి తన గదిలో చదువుకుంటుంది.'],['దేవి పిచ్చుకకు ఏం పోసింది?','దేవి పిచ్చుకకు గిన్నెలో నీరు పోసింది.']]}];
+const E=[
+{l:'k h u s o n p c j x',w:[['bag','🎒','సంచి'],['nice','😊','చక్కని'],['jump','🤸','దూకు'],['cup','☕','కప్పు'],['rope','🪢','తాడు'],['tall','🦒','పొడవైన'],['fan',fan,'పంకా'],['run','🏃','పరుగెత్తు'],['book','📖','పుస్తకం'],['cat','🐱','పిల్లి']],
+p:[['Rani is a tall girl.','రాణి పొడవైన అమ్మాయి.'],['She loves to drink milk.','ఆమెకు పాలు తాగడం చాలా ఇష్టం.'],['Rani likes to run fast.','రాణికి వేగంగా పరుగెత్తడం ఇష్టం.'],['She runs to school every day.','ఆమె రోజూ బడికి పరుగెత్తుతూ వెళ్తుంది.']],
+s:[['Rohit lived in a small village.','రోహిత్ ఒక చిన్న గ్రామంలో నివసించేవాడు.'],['He lived with his mother.','అతను తన అమ్మతో కలిసి ఉండేవాడు.'],['His brother Ajay lived in a city.','అతని సోదరుడు అజయ్ పట్టణంలో ఉండేవాడు.'],['Rohit was happy when Ajay came home.','అజయ్ ఇంటికి వచ్చినప్పుడు రోహిత్ సంతోషపడ్డాడు.'],['They played games and had fun.','వారు ఆటలు ఆడి సరదాగా గడిపారు.'],['Their mother made them lots of food.','వారి అమ్మ వారికి చాలా ఆహారం వండింది.'],['Rohit was sad when Ajay left.','అజయ్ వెళ్ళిపోయినప్పుడు రోహిత్ బాధపడ్డాడు.'],['He told Ajay to come back soon.','త్వరగా తిరిగి రమ్మని అజయ్‌కి చెప్పాడు.'],['His mother was sad too.','అతని అమ్మ కూడా బాధపడింది.']],
+q:[['Who lived in a city?','Ajay lived in a city.','పట్టణంలో ఎవరు ఉండేవారు?'],['Where did Rohit live?','Rohit lived in a small village.','రోహిత్ ఎక్కడ నివసించేవాడు?']]},
+{l:'q v z e g b y r f m',w:[['face','🙂','ముఖం'],['hot','🥵','వేడి'],['cup','☕','కప్పు'],['wish','🌠','కోరిక'],['red','🔴','ఎరుపు'],['day','☀️','రోజు'],['sing','🎤','పాడు'],['ball','⚽','బంతి'],['hat','👒','టోపీ'],['nose','👃','ముక్కు']],
+p:[['Ramu has a new ball.','రాము దగ్గర ఒక కొత్త బంతి ఉంది.'],['His father gave him the ball.','ఆ బంతిని అతని నాన్న ఇచ్చాడు.'],['Ramu plays with it every day.','రాము రోజూ దానితో ఆడుకుంటాడు.'],['He loves his new ball.','అతనికి తన కొత్త బంతి అంటే చాలా ఇష్టం.']],
+s:[['On Monday, Alia was very happy.','సోమవారం ఆలియా చాలా సంతోషంగా ఉంది.'],['She went to school for the first time.','ఆమె మొదటిసారి బడికి వెళ్ళింది.'],['She had a new school bag for her books.','పుస్తకాల కోసం ఆమె దగ్గర కొత్త బడి సంచి ఉంది.'],['She put a red flower on the bag.','ఆమె సంచిపై ఒక ఎర్రని పువ్వు పెట్టింది.'],['Alia went to school with her sister.','ఆలియా తన సోదరితో కలిసి బడికి వెళ్ళింది.'],['Their mother also went with them.','వారి అమ్మ కూడా వారితో వెళ్ళింది.'],['The school was not far from their house.','బడి వారి ఇంటికి దూరంగా లేదు.'],['Alia made many new friends in school.','ఆలియాకు బడిలో చాలామంది కొత్త స్నేహితులు అయ్యారు.']],
+q:[['When did Alia go to school for the first time?','Alia went to school for the first time on Monday.','ఆలియా మొదటిసారి బడికి ఎప్పుడు వెళ్ళింది?'],['What did Alia put on her school bag?','Alia put a red flower on her school bag.','ఆలియా తన బడి సంచిపై ఏం పెట్టింది?']]},
+{l:'f v c o s t x d i k',w:[['fast','⚡','వేగంగా'],['cat','🐱','పిల్లి'],['run','🏃','పరుగెత్తు'],['back','🔙','వెనుక'],['sit','🪑','కూర్చో'],['dog','🐶','కుక్క'],['park','🌳','ఉద్యానవనం'],['like','👍','ఇష్టపడు'],['bus','🚌','బస్సు'],['door','🚪','తలుపు']],
+p:[['Sana lives in a village.','సనా ఒక గ్రామంలో ఉంటుంది.'],['Her home is near a river.','ఆమె ఇల్లు నది దగ్గర ఉంది.'],['Gita likes to swim.','గీతకు ఈత కొట్టడం ఇష్టం.'],['Her sister swims with her.','ఆమె సోదరి ఆమెతో కలిసి ఈత కొడుతుంది.']],
+s:[['One day, Samir was in school.','ఒకరోజు సమీర్ బడిలో ఉన్నాడు.'],['He saw some old books on a table.','అతను బల్లపై కొన్ని పాత పుస్తకాలను చూశాడు.'],['Samir picked up a big book.','సమీర్ ఒక పెద్ద పుస్తకాన్ని తీసుకున్నాడు.'],['The book had many stories.','ఆ పుస్తకంలో చాలా కథలు ఉన్నాయి.'],['Samir took it home to show his mother.','అమ్మకు చూపించడానికి సమీర్ దాన్ని ఇంటికి తీసుకెళ్ళాడు.'],['He read the book with his mother.','అతను అమ్మతో కలిసి ఆ పుస్తకం చదివాడు.'],['His mother was very happy.','అతని అమ్మ చాలా సంతోషపడింది.'],['Samir was happy too.','సమీర్ కూడా సంతోషపడ్డాడు.'],['Then Samir took the book back to school.','తరువాత సమీర్ ఆ పుస్తకాన్ని తిరిగి బడికి తీసుకెళ్ళాడు.']],
+q:[['Where did Samir see the old books?','Samir saw the old books on a table in school.','సమీర్ పాత పుస్తకాలను ఎక్కడ చూశాడు?'],['What did Samir take home?','Samir took a big book home.','సమీర్ ఇంటికి ఏం తీసుకెళ్ళాడు?']]},
+{l:'r t j o z p u c h n',w:[['jump','🤸','దూకు'],['bad','👎','చెడు'],['dog','🐶','కుక్క'],['come','','రా'],['leg','🦵','కాలు'],['day','☀️','రోజు'],['fish','🐟','చేప'],['hand','✋','చేయి'],['eat','🍽️','తిను'],['moon','🌙','చంద్రుడు']],
+p:[['Amit lives with his mother.','అమిత్ తన అమ్మతో ఉంటాడు.'],['He wakes up very early.','అతను చాలా త్వరగా నిద్ర లేస్తాడు.'],['He helps his mother cook food.','వంట చేయడంలో అమ్మకు సహాయం చేస్తాడు.'],['Then he goes to school.','తరువాత అతను బడికి వెళ్తాడు.']],
+s:[['Nina was a little girl.','నీనా ఒక చిన్న పాప.'],['She lived near a big garden.','ఆమె ఒక పెద్ద తోట దగ్గర ఉండేది.'],['One day, she went to the garden.','ఒకరోజు ఆమె తోటకు వెళ్ళింది.'],['She saw a man selling flowers.','పువ్వులు అమ్ముతున్న ఒక వ్యక్తిని చూసింది.'],['Nina asked him for a flower.','నీనా అతన్ని ఒక పువ్వు అడిగింది.'],['The man gave her two big red flowers.','ఆ వ్యక్తి ఆమెకు రెండు పెద్ద ఎర్రని పువ్వులు ఇచ్చాడు.'],['Then Nina ran back to her home.','తరువాత నీనా పరుగెత్తుతూ తిరిగి ఇంటికి వెళ్ళింది.'],['She gave the flowers to her mother.','ఆ పువ్వులను అమ్మకు ఇచ్చింది.'],['They both felt very happy.','వారిద్దరూ చాలా సంతోషించారు.']],
+q:[['Where did Nina go one day?','Nina went to the garden one day.','ఒకరోజు నీనా ఎక్కడికి వెళ్ళింది?'],['What did the man give Nina?','The man gave Nina two big red flowers.','ఆ వ్యక్తి నీనాకు ఏం ఇచ్చాడు?']]}];
+// గణితం: [కూడిక, తీసివేత, గుణకారం, భాగహారం (విభాజ్యం, భాజకం)], w: [ప్రశ్న, విభాజ్యం, భాజకం, జవాబు]
+const M=[
+{o:[[[45,28],[14,78]],[[44,17],[98,79]],[[42,2],[76,6]],[[46,3],[99,8]]],w:[['ఒక పాఠశాలలో తొమ్మిది మంది పిల్లలకు 72 పెన్సిళ్లను సమానంగా పంచారు. ఒక్కొక్క పిల్లవాడికి ఎన్ని పెన్సిళ్లు లభిస్తాయో చెప్పండి?',72,9,'ఒక్కొక్క పిల్లవాడికి 8 పెన్సిళ్లు లభిస్తాయి.'],['కిషన్ తన ఆరుగురు స్నేహితులకు 84 రూపాయలు ఇచ్చాడు. ఒకవేళ ప్రతి స్నేహితునికి సమానంగా పంచినట్లయితే ఒక్కొక్కరికి ఎన్ని రూపాయలు వచ్చాయో చెప్పండి?',84,6,'ఒక్కొక్కరికి 14 రూపాయలు వచ్చాయి.']]},
+{o:[[[46,29],[16,68]],[[35,17],[86,69]],[[32,3],[57,9]],[[49,3],[83,6]]],w:[['ఒక దుకాణదారుడు ఐదు పెట్టెల్లో 75 సబ్బులను సమానంగా సర్దాడు. ఒక్కో పెట్టెలో ఎన్ని సబ్బులు ఉంటాయో చెప్పండి?',75,5,'ఒక్కో పెట్టెలో 15 సబ్బులు ఉంటాయి.'],['రీమా తన ఏడుగురు స్నేహితులకు 91 చాక్లెట్లను పంచింది. ఒకవేళ ప్రతి స్నేహితుడికి సమాన సంఖ్యలో చాక్లెట్లు పంచినట్లయితే, ఒక్కొక్క స్నేహితుడికి ఎన్ని చాక్లెట్లు వచ్చాయో చెప్పండి?',91,7,'ఒక్కొక్క స్నేహితుడికి 13 చాక్లెట్లు వచ్చాయి.']]},
+{o:[[[36,17],[13,69]],[[47,18],[83,57]],[[41,2],[75,7]],[[35,2],[87,7]]],w:[['ఒక గ్రంథాలయంలో ఐదు అల్మారాల్లో 65 పుస్తకాలను సమానంగా సర్దారు. ఒక్కో అల్మారాలో ఎన్ని పుస్తకాలు ఉంటాయో చెప్పండి?',65,5,'ఒక్కో అల్మారాలో 13 పుస్తకాలు ఉంటాయి.'],['రాహుల్ 78 గోళీలను తన ఆరుగురు స్నేహితులకు సమానంగా పంచాడు. ఒకవేళ ప్రతి స్నేహితునికి సమాన సంఖ్యలో గోళీలు పంచినట్లయితే, ఒక్కొక్క స్నేహితునికి ఎన్ని గోళీలు వచ్చాయో చెప్పండి?',78,6,'ఒక్కొక్క స్నేహితునికి 13 గోళీలు వచ్చాయి.']]},
+{o:[[[42,19],[24,67]],[[32,18],[72,57]],[[23,3],[68,8]],[[37,2],[85,7]]],w:[['ఒక పాఠశాల బస్సులో నాలుగు వరుసల్లో 64 మంది పిల్లలు సమానంగా కూర్చున్నారు. ఒక్కో వరుసలో ఎంతమంది పిల్లలు కూర్చున్నారో చెప్పండి?',64,4,'ఒక్కో వరుసలో 16 మంది పిల్లలు కూర్చున్నారు.'],['ఒక ఉపాధ్యాయుడు 96 చిత్రాల కార్డులను 8 మంది విద్యార్థులకు పంచాడు. ఒకవేళ ప్రతి విద్యార్థికి సమాన సంఖ్యలో కార్డులు పంచినట్లయితే, ఒక్కొక్క విద్యార్థికి ఎన్ని కార్డులు వచ్చాయో చెప్పండి?',96,8,'ఒక్కొక్క విద్యార్థికి 12 కార్డులు వచ్చాయి.']]}];
+const story5='కథను సరిగ్గా చదివిన విద్యార్థికి మాత్రమే స్థాయి-5 లో రెండు ప్రశ్నలను ఇవ్వాలి. విద్యార్థి రెండు ప్రశ్నలకు సరిగ్గా సమాధానం ఇచ్చినప్పుడే, స్థాయి-5లో ఉన్నట్లు పరిగణించాలి.';
+const m1='స్థాయి-1 నుండి మూల్యాంకనం ప్రారంభించి, విద్యార్థి ప్రతి స్థాయిలోని రెండు ప్రశ్నలను సరిగ్గా సాధించినప్పుడు తదుపరి స్థాయికి వెళ్లాలి. కూడిక → తీసివేత → గుణకారం → భాగహారం క్రమంలో మూల్యాంకనం కొనసాగించాలి. భాగహారంలోని రెండు ప్రశ్నలను విద్యార్థి సరిగ్గా సాధించలేకపోతే, గుణకారం స్థాయినే విద్యార్థి అత్యున్నత స్థాయిగా నమోదు చేయాలి. భాగహారంలోని రెండు ప్రశ్నలను సరిగ్గా సాధించిన విద్యార్థికి మాత్రమే భాగం-2లోని Word Problemsను అడగాలి.';
+const NOTE={t:['ఏవైనా 5 అక్షరాలు చదవండి, కనీసం 4 అక్షరాలు సరిగ్గా చదవాలి.','ఏవైనా 5 పదాలు చదవండి. కనీసం 4 పదాలు సరిగ్గా చదవాలి.','పరీక్షించడం ఇక్కడ నుండి ప్రారంభించండి. పిల్లవాడిని పేరాను చదవమని చెప్పండి. ఒకవేళ పిల్లవాడు 3 లేదా 3 కంటే తక్కువ తప్పులు చేస్తే, అతనికి కథలు చదవడానికి అవకాశం ఇవ్వండి. కథను చదివితే పిల్లవాడిని కథకు సంబంధించిన ప్రశ్నలు అడగండి, చదవలేకపోతే పిల్లవాడిని పదాలు చదవమని చెప్పండి.','కథ చదివేటప్పుడు 3 లేదా 3 కంటే ఎక్కువ తప్పులు చేయకూడదు.',story5],
+e:['Ask the child to read any 5 letters. At least 4 out of 5 letters must be read correctly.','Ask the child to read any 5 words. At least 4 out of 5 words must be read correctly.','START HERE: Begin the assessment from the Para. Ask the child to read the paragraph aloud. Observe independent, fluent and accurate reading.','Ask both comprehension questions after the child reads the story.','Ask both comprehension questions after the child reads the story. The child is considered to be at the Comprehension Level only if they answer both questions correctly.'],
+m:[m1,m1,m1,m1,'భాగం-1లో స్థాయి-4 (Division) కు సంబంధించిన రెండు ప్రశ్నలను సరిగ్గా సాధించిన విద్యార్థులకు మాత్రమే భాగం-2లోని స్థాయి-5 లో రెండు Word Problemsను ఇవ్వాలి. ఆ రెండు Word Problemsను విద్యార్థి సరిగ్గా సాధిస్తే, ఆ విద్యార్థిని స్థాయి-5 “Word Problems Level”లో గుర్తించాలి.']};
+const SUB={t:'తెలుగు',m:'గణితం',e:'English'};
+const LV={t:['అక్షరాలు','పదాలు','పేరా','కథ','ప్రశ్నలు'],e:['Letters','Words','Para','Story','Questions'],m:['కూడిక','తీసివేత','గుణకారం','భాగహారం','వాక్యరూప ప్రశ్నలు']};
+
+// ---------- శబ్దం ----------
+const $=i=>document.getElementById(i),syn=window.speechSynthesis;
+let run=0,keep=null,rate=.8,tes=false;
+const S={s:'t',n:0,v:0};
+try{Object.assign(S,JSON.parse(localStorage.tarl||'{}'))}catch(e){}
+if(!SUB[S.s]||!(S.n>=0&&S.n<4)||!(S.v>=0&&S.v<5))Object.assign(S,{s:'t',n:0,v:0});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const voice=l=>{const v=syn?syn.getVoices().filter(x=>x.lang.toLowerCase().startsWith(l)):[];return l==='en'?v.find(x=>/en[-_]in/i.test(x.lang))||v[0]:v[0]};
+function warn(){
+  const v=syn?syn.getVoices():[];
+  $('warn').innerHTML=!syn?'<div class="in">ఈ బ్రౌజర్‌లో ఆడియో రాదు. ఈ యాప్‌ను Chrome లో తెరవండి.</div>':v.length&&!voice('te')?'<div class="in">మీ ఫోన్‌లో తెలుగు వాయిస్ లేదు. Settings → Text-to-speech → Google → Install voice data → తెలుగు ఇన్‌స్టాల్ చేయండి.</div>':'';
+}
+if(syn)syn.onvoiceschanged=warn;
+warn();
+const say=t=>t.replace(/\+/g,' ప్లస్ ').replace(/−/g,' మైనస్ ').replace(/×/g,' ఇంటూ ').replace(/÷/g,' భాగించు ').replace(/=/g,' సమానం ');
+// spans ఇస్తే చదువుతున్న పదం రంగు మారుతుంది
+function speak(text,lang,spans){return new Promise(done=>{
+  const est=(text.length*(lang==='te'?95:75)+350)/rate;let ended=0,real=0,timers=[];
+  const hi=i=>spans&&spans.forEach((e,k)=>e.classList.toggle('hi',k===i));
+  const starts=[];if(spans){let p=0;for(const e of spans){p=text.indexOf(e.textContent,p);starts.push(p);p+=e.textContent.length}}
+  const fin=()=>{if(ended)return;ended=1;timers.forEach(clearTimeout);hi(-1);done()};
+  const guess=()=>starts.forEach((p,i)=>timers.push(setTimeout(()=>real||hi(i),p/text.length*est)));
+  if(!syn){guess();timers.push(setTimeout(fin,est));keep={fin};return}
+  const u=new SpeechSynthesisUtterance(text),v=voice(lang);
+  u.lang=lang==='te'?'te-IN':'en-IN';if(v)u.voice=v;u.rate=rate;
+  u.onstart=guess;
+  u.onboundary=e=>{if(e.name==='sentence'||!spans)return;real=1;let i=0;starts.forEach((p,k)=>{if(p<=e.charIndex)i=k});hi(i)};
+  u.onend=u.onerror=fin;keep={u,fin};
+  timers.push(setTimeout(fin,est*2.5+4000));
+  syn.speak(u);
+})}
+function stop(){run++;if(syn)syn.cancel();if(keep)keep.fin();document.querySelectorAll('.hi').forEach(e=>e.classList.remove('hi'));const b=$('all');if(b){b.textContent='అంతా చదువు';b.classList.remove('on')}}
+async function play(f){stop();const r=run;await wait(60);if(r!==run)return;await f(()=>r===run);return r===run}
+
+// ---------- తెరలు ----------
+const L=()=>S.s==='e'?'en':'te';
+const words=t=>t.split(' ').map(w=>`<span class="w" role="button" tabindex="0">${w}</span>`).join(' ');
+const ico='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 010 8M18.5 5a9 9 0 010 14" stroke="currentColor" stroke-width="2" fill-rule="evenodd" fill-opacity="1"/></svg>';
+const line=(t,te,extra='')=>`<div class="p"><button data-line aria-label="ఈ వాక్యం విను">${ico}</button><div><div class="x">${words(t)}</div>${te?`<div class="te" ${tes?'':'hidden'}>${te}</div>`:''}${extra}</div></div>`;
+let cur=[];
+function digits(n,w){return String(n).padStart(w).split('').map(c=>c===' '?'':c)}
+// లెక్క చిత్రం: k = పూర్తయిన సోపానాల సంఖ్య
+function calc(op,a,b){
+  const A=digits(a,2),B=digits(b,2),st=[],o1=+A[1],t1=+A[0],o2=+B[1],t2=+B[0]||0;let res,carry='',c;
+  if(op===0){res=a+b;const s=o1+o2;c=s>9?1:0;carry=c?'1':'';
+    st.push(`ఒకట్ల స్థానం: ${o1} + ${o2} = ${s}. ${c?`${s%10} రాసి, 1 ని పదుల స్థానానికి తీసుకెళ్లాలి.`:`${s} రాయాలి.`}`);
+    st.push(`పదుల స్థానం: ${c?'1 + ':''}${t1} + ${t2} = ${c+t1+t2}.`)}
+  if(op===1){res=a-b;const need=o1<o2;c=need?1:0;carry=need?[String(t1-1),String(o1+10)]:'';
+    st.push(need?`ఒకట్ల స్థానం: ${o1} నుండి ${o2} తీసివేయలేము. పదుల స్థానం నుండి 1 పది తీసుకుంటే ${o1+10} అవుతుంది. ${o1+10} − ${o2} = ${o1+10-o2}.`:`ఒకట్ల స్థానం: ${o1} − ${o2} = ${o1-o2}.`);
+    st.push(`పదుల స్థానం: ${need?`${t1} లో 1 పది ఇచ్చాక ${t1-1} మిగిలింది. `:''}${t1-c} − ${t2} = ${t1-c-t2}.`)}
+  if(op===2){res=a*b;const s=o1*b;c=Math.floor(s/10);carry=c?String(c):'';
+    st.push(`ఒకట్ల స్థానం: ${o1} × ${b} = ${s}. ${c?`${s%10} రాసి, ${c} ని పదుల స్థానానికి తీసుకెళ్లాలి.`:`${s} రాయాలి.`}`);
+    st.push(`పదుల స్థానం: ${t1} × ${b} = ${t1*b}.${c?` ${t1*b} + ${c} = ${t1*b+c}.`:''}`)}
+  const R=digits(res,3),sg='+−×'[op];
+  const draw=k=>{const ca=Array.isArray(carry)?['','',...carry]:['','',carry,''];
+    return `<div class="sum" style="grid-template-columns:repeat(4,1em)">${ca.map(x=>`<span class="k">${k?x:''}</span>`).join('')}<span></span><span></span><span>${A[0]}</span><span>${A[1]}</span><span class="u">${sg}</span><span class="u"></span><span class="u">${B[0]}</span><span class="u">${B[1]}</span><span></span><span class="v">${k>1?R[0]:''}</span><span class="v">${k>1?R[1]:''}</span><span class="v">${k?R[2]:''}</span></div>`};
+  return {st,draw,res:`జవాబు: ${res}`,ask:`${a} ${sg} ${b}`};
+}
+function div(a,b){
+  const t=Math.floor(a/10),o=a%10,q=Math.floor(a/b),r=a%b,st=[],rows=[];
+  const q1=Math.floor(t/b),r1=t-q1*b,mid=q1?r1*10+o:a,q2=Math.floor(mid/b);
+  if(q1){st.push(`${t} ని ${b} తో భాగిస్తే ${q1} సారి పోతుంది. ${q1} × ${b} = ${q1*b}. ${t} − ${q1*b} = ${r1}.`);
+    st.push(`పక్కన ఉన్న ${o} ని కిందికి దించాలి. ఇప్పుడు ${mid} అయింది.`)}
+  else st.push(`${t} ని ${b} తో భాగించలేము. కాబట్టి ${a} ని తీసుకోవాలి.`);
+  st.push(`${mid} ని ${b} తో భాగిస్తే ${q2} సార్లు పోతుంది. ${q2} × ${b} = ${q2*b}. ${mid} − ${q2*b} = ${r}.`);
+  const last=st.length;
+  const cell=(x,c='')=>`<span class="${c}">${x}</span>`;
+  const draw=k=>{const d=(n,w=2)=>digits(n,w),row=(x,c,on)=>cell('')+x.map(y=>cell(on?y:'',on?c:'v')).join('');
+    let h=cell('')+cell(q1&&k?q1:'','v')+cell(k>=last?q2:'','v')+cell(b,'b')+cell(t,'o')+cell(o,'o');
+    if(q1){h+=row([q1*b,''],'v u',k>0)+row(k>1?d(mid):[r1,''],'v',k>0)}
+    h+=row(d(q2*b),'v u',k>=last)+row(d(r),'v',k>=last);
+    return `<div class="sum" style="grid-template-columns:repeat(3,1em)">${h}</div>`};
+  return {st,draw,res:`భాగఫలం: ${q}, శేషం: ${r}`,ask:`${a} ÷ ${b}`};
+}
+function render(){
+  try{localStorage.tarl=JSON.stringify(S)}catch(e){}
+  stop();document.body.dataset.s=S.s;
+  const pr=c=>`aria-pressed="${c}"`;
+  $('subs').innerHTML=Object.keys(SUB).map(k=>`<button data-k="${k}" ${pr(k===S.s)}>${SUB[k]}</button>`).join('');
+  $('sam').innerHTML=[0,1,2,3].map(i=>`<button data-k="${i}" ${pr(i===S.n)} aria-label="నమూనా ${i+1}">నమూనా ${i+1}</button>`).join('');
+  $('st').innerHTML=LV[S.s].map((x,i)=>`<button data-k="${i}" ${pr(i===S.v)} style="min-height:${66+i*15}px"><b>${i+1}</b>${x}</button>`).join('');
+  const D={t:T,e:E,m:M}[S.s][S.n],v=S.v,en=S.s==='e';let h='';
+  h+=`<div class="bar"><h2>${LV[S.s][v]}</h2>${S.s==='m'?'':'<button class="go" id="all">అంతా చదువు</button>'}<button class="lt" id="rt">వేగం: ${rate<.7?'నెమ్మది':'మామూలు'}</button>${en&&v>1?`<button class="lt" id="tt">${tes?'తెలుగు అర్థం దాచు':'తెలుగు అర్థం చూపు'}</button>`:''}</div>`;
+  if(S.s==='m'){
+    cur=v<4?D.o[v].map(p=>v<3?calc(v,...p):div(...p)):D.w.map(w=>({...div(w[1],w[2]),res:w[3],q:w[0]}));
+    h+=`<div class="g M">${cur.map((c,i)=>`<section class="q" data-i="${i}">${c.q?`<div class="x" style="font-size:22px;margin-bottom:10px">${words(c.q)}</div>`:c.draw(0).replace('<div','<div data-sum')}<div class="bt"><button class="go" data-ask>${c.q?'ప్రశ్న విను':'లెక్క విను'}</button><button class="lt" data-sol>చేసే విధానం</button></div><div data-out aria-live="polite"></div></section>`).join('')}</div>`;
+  }else if(v===0)h+=`<div class="g L">${D.l.split(' ').map(x=>`<button class="t" data-l>${x}</button>`).join('')}</div>`;
+  else if(v===1){h+=`<p style="margin-bottom:10px">పదాన్ని తాకితే పెద్దగా కనిపించి, ${en?'స్పెల్లింగ్‌తో':'అక్షరాలుగా'} వినిపిస్తుంది.</p><div class="g W">${D.w.map((x,i)=>`<button class="t" data-w="${i}">${x[1]?`<i aria-hidden="true">${x[1]}</i>`:''}<span>${x[0]}</span>${x[2]?`<small>${x[2]}</small>`:''}</button>`).join('')}</div>`}
+  else if(v<4)h+=(v===2?D.p:D.s).map(x=>en?line(...x):line(x)).join('');
+  else h+=D.q.map(x=>line(x[0],x[2],`<button class="lt" data-ans style="margin-top:6px">జవాబు చూడండి</button><div class="a" hidden>${words(x[1])}</div>`)).join('');
+  h+=`<details><summary>ఉపాధ్యాయునికి సూచన</summary><p>${NOTE[S.s][v]}</p></details>`;
+  $('main').innerHTML=h;
+}
+const readBox=box=>speak(box.textContent,L(),[...box.querySelectorAll('.w')]);
+async function solve(sec){
+  const c=cur[+sec.dataset.i],out=sec.querySelector('[data-out]');
+  if(c.q)out.innerHTML=`<p style="margin:10px 0;text-align:center">${c.ask}</p><div data-sum></div><ol></ol>`;else out.innerHTML='<ol></ol>';
+  const ol=out.querySelector('ol'),put=k=>{const e=sec.querySelector('[data-sum]');e.outerHTML=c.draw(k).replace('<div','<div data-sum')};
+  put(0);
+  const full=await play(async ok=>{
+    for(let k=0;k<c.st.length;k++){const li=document.createElement('li');li.textContent=c.st[k];ol.append(li);put(k+1);await speak(say(c.st[k]),'te');if(!ok())break;await wait(350);if(!ok())break}
+  });
+  // ఆపినా పూర్తి జవాబు కనిపించాలి
+  if(!ol.isConnected)return;
+  while(ol.children.length<c.st.length){const li=document.createElement('li');li.textContent=c.st[ol.children.length];ol.append(li)}
+  put(c.st.length);const r=document.createElement('p');r.className='r';r.textContent=c.res;out.append(r);
+  if(full)await speak(c.res,'te');
+}
+$('subs').onclick=$('sam').onclick=$('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.parentNode.id,k=b.dataset.k;if(p==='subs'){S.s=k;S.v=0}else if(p==='sam')S.n=+k;else S.v=+k;render();const n=$(p).querySelector(`[data-k="${k}"]`);n&&n.focus({preventScroll:true})};
+const act=async e=>{
+  const g=s=>e.target.closest(s);let b;
+  if(b=g('#all')){
+    if(b.classList.contains('on'))return stop();
+    const p=play(async ok=>{b.textContent='ఆపు';b.classList.add('on');
+      if(S.v<2)for(const t of document.querySelectorAll('.t')){t.classList.add('hi');t.scrollIntoView({block:'nearest'});await speak(S.v?t.querySelector('span').textContent:t.textContent,L());t.classList.remove('hi');if(!ok())return;await wait(500);if(!ok())return}
+      else for(const x of document.querySelectorAll('.p .x')){x.scrollIntoView({block:'nearest'});await readBox(x);if(!ok())return;await wait(300);if(!ok())return}
+    });if(await p)stop();
+  }else if(g('#rt')){rate=rate<.7?.8:.55;stop();g('#rt').textContent='వేగం: '+(rate<.7?'నెమ్మది':'మామూలు')}
+  else if(b=g('#tt')){tes=!tes;document.querySelectorAll('.te').forEach(x=>x.hidden=!tes);b.textContent=tes?'తెలుగు అర్థం దాచు':'తెలుగు అర్థం చూపు'}
+  else if(b=g('[data-l]'))play(async()=>{b.classList.add('hi');await speak(b.textContent,L());b.classList.remove('hi')});
+  else if(b=g('[data-w]'))open(+b.dataset.w);
+  else if(b=g('[data-line]'))play(()=>readBox(b.nextElementSibling.querySelector('.x')));
+  else if(b=g('[data-ans]')){const a=b.nextElementSibling;a.hidden=!a.hidden;b.textContent=a.hidden?'జవాబు చూడండి':'జవాబు దాచు';a.hidden?stop():play(()=>readBox(a))}
+  else if(b=g('[data-ask]')){const s=g('.q');play(()=>s.querySelector('.x')?readBox(s.querySelector('.x')):speak(say(cur[+s.dataset.i].ask),'te'))}
+  else if(g('[data-sol]'))solve(g('.q'));
+  else if(b=g('.w')){const t=b.textContent.replace(/[.,?]/g,'');play(async()=>{b.classList.add('hi');await speak(t,L());b.classList.remove('hi')})}
+};
+$('main').onclick=act;
+$('main').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('w')){e.preventDefault();act(e)}};
+// ---------- పదం కార్డు ----------
+let wi=0,back=null;
+const D2=()=>({t:T,e:E}[S.s][S.n].w);
+const parts=w=>S.s==='e'?w.split(''):w.match(/[క-హ](?:్[క-హ])*[ా-్]*[ఁ-ః]*|[అ-ఔ][ఁ-ః]*/g);
+function show(){const [w,p,m]=D2()[wi];$('pic').innerHTML=p||'';$('big').textContent=w;$('sp').innerHTML='';$('mn').textContent=m||'';
+  play(async ok=>{await speak(w,L());if(!ok())return;
+    for(const c of parts(w)){await wait(200);if(!ok())return;const s=document.createElement('span');s.textContent=c;$('sp').append(s);await speak(c,L());if(!ok())return}
+    await wait(250);if(!ok())return;await speak(w,L());if(m&&ok())await speak(m,'te')})}
+function open(i){wi=i;back=document.activeElement;$('ov').hidden=false;show();$('ag').focus()}
+function close(){stop();$('ov').hidden=true;back&&back.focus()}
+const step=d=>{wi=(wi+d+10)%10;show()};
+$('ag').onclick=show;$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);$('cl').onclick=close;
+$('ov').onclick=e=>{if(e.target===$('ov'))close()};
+$('ov').onkeydown=e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const b=[...$('ov').querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+render();
+}
+</script></body></html>
